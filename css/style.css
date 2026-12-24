@@ -9,6 +9,7 @@
   --orbit-width: 1px;
   --glow: 1;
   --edge: 1;
+  --shade: 1;
 
   --r-inner: 122;
   --r-video: 180;
@@ -131,9 +132,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   height: var(--d);
   margin: calc(var(--d) / -2);
   background: radial-gradient(closest-side,
-    rgb(255 255 255 / calc(.1 * var(--glow))), rgb(255 255 255 / calc(.0745 * var(--glow))) 12.5%, rgb(255 255 255 / calc(.0531 * var(--glow))) 25%,
-    rgb(255 255 255 / calc(.0356 * var(--glow))) 37.5%, rgb(255 255 255 / calc(.0218 * var(--glow))) 50%, rgb(255 255 255 / calc(.0116 * var(--glow))) 62.5%,
-    rgb(255 255 255 / calc(.0047 * var(--glow))) 75%, rgb(255 255 255 / calc(.001 * var(--glow))) 87.5%, transparent);
+    rgb(255 255 255 / calc(0.24 * var(--glow))) 0%,
+    rgb(255 255 255 / calc(0.21 * var(--glow))) 17%,
+    rgb(255 255 255 / calc(0.145 * var(--glow))) 24%,
+    rgb(255 255 255 / calc(0.092 * var(--glow))) 32%,
+    rgb(255 255 255 / calc(0.056 * var(--glow))) 41%,
+    rgb(255 255 255 / calc(0.032 * var(--glow))) 51%,
+    rgb(255 255 255 / calc(0.016 * var(--glow))) 62%,
+    rgb(255 255 255 / calc(0.0065 * var(--glow))) 74%,
+    rgb(255 255 255 / calc(0.0016 * var(--glow))) 87%,
+    transparent);
 }
 
 .logo {
@@ -144,7 +152,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   height: var(--d);
   margin: calc(var(--d) / -2);
   background: #fff;
-  box-shadow: 0 0 calc(var(--d) * .22) rgb(255 255 255 / .12);
+  box-shadow: 0 0 calc(var(--d) * .3) rgb(255 255 255 / calc(.22 * var(--glow)));
 }
 .logo svg { width: 50%; height: 50%; }
 
@@ -182,7 +190,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   width: var(--m);
   height: var(--m);
   border-radius: 50%;
-  background: #fff;
+  background: linear-gradient(to top, #fff 35%, rgb(255 255 255 / .45)), #000;
 }
 
 .planet {
@@ -192,12 +200,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   left: calc(50% - var(--p) / 2);
   width: var(--p);
   height: var(--p);
+  border-radius: 50%;
 }
 .upright { position: absolute; inset: 0; animation: turn-back var(--time, 40s) linear infinite; }
 .disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; }
 .disc svg { width: calc(var(--icon) * var(--k) * var(--u)); height: auto; }
-.orbit-video .disc { background: #f4502f; }
-.orbit-web .disc { background: #0fa67a; }
+.orbit-video .planet { background: #f4502f; }
+.orbit-web .planet { background: #0fa67a; }
 .orbit-social .disc { background: radial-gradient(closest-side, #fff 92%, transparent 93%); }
 
 .label {
@@ -212,12 +221,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   text-shadow: 0 0 4px rgb(0 0 0 / .9), 0 0 10px rgb(0 0 0 / .9);
 }
 
-/* Light from the logo: not turned back upright, so "down" always points at the logo */
+/* Light from the logo: not turned back upright, so "down" always points at the logo.
+   It sits under the white icons, so they stay readable, and over the Facebook logo. */
 .light {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(to top, transparent 45%, rgb(0 0 0 / .32));
+  background:
+    radial-gradient(75% 70% at 50% 100%, rgb(255 255 255 / calc(.2 * var(--shade) * var(--near))), transparent),
+    radial-gradient(105% 105% at 50% 92%, transparent 35%, rgb(0 0 0 / calc(.2 * var(--shade))) 60%, rgb(0 0 0 / calc(.5 * var(--shade))) 90%);
   pointer-events: none;
 }
 .light::before {
