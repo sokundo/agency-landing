@@ -16,6 +16,20 @@ const TEXT = {
     headline: "Mettez votre entreprise en\u00a0orbite.",
     description: "Publicité sur les réseaux sociaux, montage\u00a0vidéo et création de sites\u00a0web.",
     langs: "Langue",
+    offerTitle: "Trois services qui travaillent ensemble.",
+    offerText: "La vidéo attire l’attention, la publicité la montre aux bonnes personnes, et le site leur permet d’acheter ou de vous contacter. Prenez un seul service, ou les trois.",
+    socialText: "Vos publicités sur Facebook et Instagram, montrées aux personnes qui peuvent devenir vos clients.",
+    social1: "Création des visuels et des textes",
+    social2: "Ciblage par ville, âge et centres d’intérêt",
+    social3: "Suivi des résultats et ajustements",
+    videoText: "Vous filmez, même au téléphone. Nous en faisons des vidéos claires, qui donnent envie de regarder.",
+    video1: "Reels, stories et vidéos publicitaires",
+    video2: "Sous-titres, musique et rythme",
+    video3: "Un format adapté à chaque réseau",
+    webText: "Un site simple et rapide, qui présente votre activité et donne envie de vous contacter.",
+    web1: "Sites vitrines, boutiques et pages de vente",
+    web2: "Pensé d’abord pour le téléphone",
+    web3: "Contact par appel, WhatsApp ou formulaire",
   },
   ar: {
     title: "takeoff | وكالة تسويق رقمي",
@@ -30,6 +44,20 @@ const TEXT = {
     headline: "انطلق بمشروعك إلى المدار.",
     description: "إعلانات على شبكات التواصل الاجتماعي، مونتاج الفيديو وإنشاء مواقع الويب.",
     langs: "اللغة",
+    offerTitle: "ثلاث خدمات تعمل معًا.",
+    offerText: "الفيديو يجذب الانتباه، والإعلان يعرضه على الأشخاص المناسبين، والموقع يتيح لهم الشراء أو التواصل معك. اختر خدمة واحدة أو الخدمات الثلاث.",
+    socialText: "إعلاناتك على فيسبوك وإنستغرام، تظهر للأشخاص الذين يمكن أن يصبحوا زبائنك.",
+    social1: "تصميم الصور وكتابة النصوص",
+    social2: "استهداف حسب المدينة والعمر والاهتمامات",
+    social3: "متابعة النتائج وتحسين الإعلانات",
+    videoText: "أنت تصوّر، ولو بهاتفك، ونحن نحوّل لقطاتك إلى فيديوهات واضحة تشدّ المشاهد.",
+    video1: "ريلز وستوري وفيديوهات إعلانية",
+    video2: "ترجمة مكتوبة وموسيقى وإيقاع مناسب",
+    video3: "مقاس مناسب لكل منصة",
+    webText: "موقع بسيط وسريع يعرّف بنشاطك ويشجّع الزوار على التواصل معك.",
+    web1: "مواقع تعريفية ومتاجر وصفحات بيع",
+    web2: "مصمّم للهاتف أولًا",
+    web3: "تواصل عبر الاتصال أو واتساب أو استمارة",
   },
   en: {
     title: "takeoff | Digital marketing agency",
@@ -44,6 +72,20 @@ const TEXT = {
     headline: "Put your business in\u00a0orbit.",
     description: "Social media ads, video\u00a0editing and website\u00a0creation.",
     langs: "Language",
+    offerTitle: "Three services that work together.",
+    offerText: "Video catches attention, ads show it to the right people, and your website lets them buy or contact you. Take one service, or all three.",
+    socialText: "Your ads on Facebook and Instagram, shown to the people who could become your customers.",
+    social1: "Images and text created for you",
+    social2: "Targeting by city, age and interests",
+    social3: "Results tracked and ads adjusted",
+    videoText: "You film, even on your phone. We turn it into clear videos people want to watch.",
+    video1: "Reels, stories and video ads",
+    video2: "Subtitles, music and pacing",
+    video3: "The right format for each network",
+    webText: "A simple, fast website that presents your business and makes people want to contact you.",
+    web1: "Business sites, shops and sales pages",
+    web2: "Designed for phones first",
+    web3: "Contact by call, WhatsApp or form",
   },
 };
 
@@ -78,6 +120,7 @@ function openMenu(open) {
   links.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", open);
   document.querySelector("main").inert = open;
+  document.documentElement.style.overflow = open ? "hidden" : "";
 }
 menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
 links.addEventListener("click", (event) => { if (event.target.closest("a")) openMenu(false); });

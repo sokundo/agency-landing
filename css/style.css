@@ -1,5 +1,6 @@
 /* --u is one design pixel. The desktop design is 1440x900, the mobile one 390x844,
    so every size below is the number from the Figma file times --u. */
+html { color-scheme: dark; }
 :root {
   --u: min(100vw / 1440, 100svh / 900);
   --mid: calc(50svh - 90 * var(--u));
@@ -47,6 +48,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 body {
   margin: 0;
@@ -363,7 +366,7 @@ h1 {
   animation: fade-in 1.4s 1.5s var(--fade) both;
 }
 /* Negative spacing breaks the joins between Arabic letters */
-:lang(ar) h1 { letter-spacing: 0; line-height: 1.3; }
+:lang(ar) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
 
 @media (max-aspect-ratio: 4/5) {
   .nav { padding: max(12px, 14 * var(--u)) max(20px, 24 * var(--u)); }
@@ -386,6 +389,65 @@ h1 {
     -webkit-mask: linear-gradient(transparent calc(var(--mid) - 302 * var(--u)), #000 calc(var(--mid) - 162 * var(--u)), #000 calc(var(--mid) + 78 * var(--u)), transparent calc(var(--mid) + 214 * var(--u)));
     mask: linear-gradient(transparent calc(var(--mid) - 302 * var(--u)), #000 calc(var(--mid) - 162 * var(--u)), #000 calc(var(--mid) + 78 * var(--u)), transparent calc(var(--mid) + 214 * var(--u)));
   }
+}
+
+/* Services: the planets again, seen up close */
+.offer { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 60px); }
+.offer-intro { max-width: 720px; margin: 0 auto; text-align: center; }
+h2, h3 { margin: 0; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 50px); line-height: 1.15; }
+h3 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; }
+.offer p { color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; text-wrap: pretty; }
+.offer-intro p { margin: 24px 0 0; }
+
+.offer-list { position: relative; display: grid; grid-auto-rows: 1fr; margin-top: clamp(56px, 7vw, 96px); }
+.path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(255 255 255 / .3);
+}
+.path path { vector-effect: non-scaling-stroke; }
+[dir="rtl"] .path { scale: -1 1; }
+
+.service { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: clamp(28px, 4vw, 56px) 0; }
+.service-social { --color: #0866ff; }
+.service-video { --color: #dc4120; }
+.service-web { --color: #0b8c66; }
+.service:nth-of-type(even) .globe { order: 1; }
+
+/* Lit from above, where the logo is */
+.globe {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(84%, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(75% 70% at 50% 0, rgb(255 255 255 / .16), transparent),
+    radial-gradient(105% 105% at 50% 8%, transparent 35%, rgb(0 0 0 / .3) 62%, rgb(0 0 0 / .72) 92%),
+    var(--color);
+}
+.globe svg { width: 84%; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); }
+.service-social .globe svg { width: 60%; }
+.globe .card { fill: #000; stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
+.globe .hi, .globe .lo { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.globe .lo { stroke-opacity: .4; }
+
+.service-text { justify-self: center; width: min(100%, 430px); }
+.service-text p { margin: 16px 0 0; }
+.service-text ul { display: grid; gap: 10px; margin: 24px 0 0; padding-inline-start: 1.2em; line-height: 1.5; }
+.service-text li::marker { color: var(--color); }
+
+@media (max-width: 760px) {
+  .offer-list { grid-auto-rows: auto; gap: 72px; }
+  .path { display: none; }
+  .service { grid-template-columns: 1fr; gap: 32px; padding: 0; }
+  .service:nth-of-type(even) .globe { order: 0; }
+  .globe { width: min(80%, 320px); }
 }
 
 @keyframes turn { from { rotate: var(--from); } to { rotate: calc(var(--from) + 360deg); } }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <!-- Placeholder logo, used in the top bar and in the center. Also in img/logo.svg -->
@@ -36,7 +36,8 @@
     </div>
   </header>
 
-  <main class="hero">
+  <main>
+    <div class="hero">
     <div class="far" aria-hidden="true"><i class="far-1"></i><i class="far-2"></i></div>
 
     <div class="system">
@@ -91,8 +92,84 @@
       <p data-i18n="description">Publicité sur les réseaux sociaux, montage&nbsp;vidéo et création de sites&nbsp;web.</p>
       <a class="button button-main" data-contact href="#" data-i18n="contact">Nous contacter</a>
     </div>
+    </div>
+
+    <section class="offer" id="services">
+      <div class="offer-intro">
+        <h2 data-i18n="offerTitle">Trois services qui travaillent ensemble.</h2>
+        <p data-i18n="offerText">La vidéo attire l’attention, la publicité la montre aux bonnes personnes, et le site leur permet d’acheter ou de vous contacter. Prenez un seul service, ou les trois.</p>
+      </div>
+      <div class="offer-list">
+        <!-- The flight path that links the three planets -->
+        <svg class="path" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M25 50C25 110 75 90 75 150 75 210 25 190 25 250"/></svg>
+        <article class="service service-social">
+          <div class="globe">
+          <svg viewBox="0 0 240 300" aria-hidden="true">
+            <rect class="card" x="1" y="1" width="238" height="298" rx="20"/>
+            <circle cx="32" cy="32" r="13" fill="#0866FF"/><path class="hi" d="M55 27h62"/><path class="lo" d="M55 39h38"/>
+            <rect x="16" y="58" width="208" height="142" rx="10" fill="#0866FF"/>
+            <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M84 124v42h72v-42"/><path d="m88 92-10 22a10.500 10.500 0 0 0 21 0 10.500 10.500 0 0 0 21 0 10.500 10.500 0 0 0 21 0 10.500 10.500 0 0 0 21 0l-10-22Z"/><path d="M111 166v-22h18v22"/></g>
+            <path class="hi" d="M20 222h74"/><path class="lo" d="M20 236h50"/><rect x="152" y="214" width="72" height="28" rx="14" fill="#fff"/><path d="M172 228h32" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+            <g fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M30 280c-6-4-9-7-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-3 7-9 11Z"/><path d="M56 280l1.500-4.500a8.500 8.500 0 1 1 3.500 3Z"/><path d="m88 271 16-6-6 16-3-7Z"/></g>
+          </svg>
+          </div>
+          <div class="service-text">
+            <h3 data-i18n="social">Social Media Ads</h3>
+            <p data-i18n="socialText">Vos publicités sur Facebook et Instagram, montrées aux personnes qui peuvent devenir vos clients.</p>
+            <ul>
+              <li data-i18n="social1">Création des visuels et des textes</li>
+              <li data-i18n="social2">Ciblage par ville, âge et centres d’intérêt</li>
+              <li data-i18n="social3">Suivi des résultats et ajustements</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service service-video">
+          <div class="globe">
+          <svg viewBox="0 0 320 260" aria-hidden="true">
+            <rect class="card" x="1" y="1" width="318" height="258" rx="20"/>
+            <rect x="16" y="16" width="288" height="132" rx="10" fill="#dc4120"/><path d="M148 61v42l36-21Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M20 166h280" stroke="#fff" stroke-opacity=".4" stroke-width="7" stroke-dasharray="1.500 12.400"/>
+            <g fill="#fff"><rect x="16" y="182" width="84" height="26" rx="6"/><rect x="104" y="182" width="56" height="26" rx="6" fill="#dc4120"/><rect x="164" y="182" width="96" height="26" rx="6"/><rect x="48" y="214" width="150" height="26" rx="6" opacity=".25"/><rect x="202" y="214" width="102" height="26" rx="6" opacity=".25"/></g>
+            <path d="M60 227h126M214 227h78" stroke="#fff" stroke-width="12" stroke-dasharray="2 5" stroke-opacity=".7"/>
+            <path d="M132 164v82" stroke="#000" stroke-width="7"/><path d="M132 162v84" stroke="#fff" stroke-width="2.500"/><path d="M125 158h14v7l-7 7-7-7Z" fill="#fff"/>
+          </svg>
+          </div>
+          <div class="service-text">
+            <h3 data-i18n="video">Montage vidéo</h3>
+            <p data-i18n="videoText">Vous filmez, même au téléphone. Nous en faisons des vidéos claires, qui donnent envie de regarder.</p>
+            <ul>
+              <li data-i18n="video1">Reels, stories et vidéos publicitaires</li>
+              <li data-i18n="video2">Sous-titres, musique et rythme</li>
+              <li data-i18n="video3">Un format adapté à chaque réseau</li>
+            </ul>
+          </div>
+        </article>
+        <article class="service service-web">
+          <div class="globe">
+          <svg viewBox="0 0 340 270" aria-hidden="true">
+            <rect class="card" x="1" y="1" width="300" height="226" rx="16"/><path d="M1 33h300" stroke="#fff" stroke-opacity=".2" stroke-width="1.500"/>
+            <g fill="#fff" fill-opacity=".45"><circle cx="19" cy="17" r="4"/><circle cx="32" cy="17" r="4"/><circle cx="45" cy="17" r="4"/></g><rect x="66" y="10" width="170" height="14" rx="7" fill="#fff" fill-opacity=".14"/>
+            <path d="M24 66h110M24 84h78" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path class="lo" d="M22 106h100"/><rect x="20" y="122" width="62" height="22" rx="11" fill="#0b8c66"/>
+            <rect x="160" y="52" width="122" height="96" rx="10" fill="#0b8c66"/>
+            <g fill="#fff" fill-opacity=".16"><rect x="20" y="166" width="80" height="44" rx="8"/><rect x="111" y="166" width="80" height="44" rx="8"/><rect x="202" y="166" width="80" height="44" rx="8"/></g>
+            <rect class="card" x="236" y="86" width="103" height="183" rx="18"/><path d="M274 98h27" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+            <rect x="248" y="112" width="79" height="58" rx="8" fill="#0b8c66"/><path d="M252 186h60" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path class="lo" d="M251 201h70M251 212h48"/><rect x="248" y="229" width="79" height="24" rx="12" fill="#fff"/>
+          </svg>
+          </div>
+          <div class="service-text">
+            <h3 data-i18n="web">Sites web</h3>
+            <p data-i18n="webText">Un site simple et rapide, qui présente votre activité et donne envie de vous contacter.</p>
+            <ul>
+              <li data-i18n="web1">Sites vitrines, boutiques et pages de vente</li>
+              <li data-i18n="web2">Pensé d’abord pour le téléphone</li>
+              <li data-i18n="web3">Contact par appel, WhatsApp ou formulaire</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <script src="js/main.js?v=9" defer></script>
+  <script src="js/main.js?v=10" defer></script>
 </body>
 </html>
