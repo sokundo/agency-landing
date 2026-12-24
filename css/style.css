@@ -391,63 +391,125 @@ h1 {
   }
 }
 
-/* Services: the planets again, seen up close */
-.offer { max-width: 1240px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 60px); }
-.offer-intro { max-width: 720px; margin: 0 auto; text-align: center; }
+/* Services: the camera moves in on one orbit. Sizes use --u, like the hero. */
+.offer-intro { max-width: 768px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) 24px 0; text-align: center; }
 h2, h3 { margin: 0; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
 h2 { font-size: clamp(30px, 4vw, 50px); line-height: 1.15; }
-h3 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; }
-.offer p { color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; text-wrap: pretty; }
-.offer-intro p { margin: 24px 0 0; }
+.offer p { color: var(--muted); line-height: 1.6; text-wrap: balance; }
+.offer-intro p { margin: 24px 0 0; font-size: clamp(16px, 1.3vw, 18px); }
 
-.offer-list { position: relative; display: grid; grid-auto-rows: 1fr; margin-top: clamp(56px, 7vw, 96px); }
-.path {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: rgb(255 255 255 / .3);
+.stage {
+  --ring: 900;     /* orbit radius */
+  --step: 40deg;   /* angle between two planets */
+  --top: 320;      /* where the front planet sits */
+  --ball: 270;     /* its diameter */
+  --small: .4;     /* size of the two others */
+  position: relative;
 }
-.path path { vector-effect: non-scaling-stroke; }
-[dir="rtl"] .path { scale: -1 1; }
+.ring { display: none; }
+.service { --d: 0; --n: 0; padding: 40px 24px; text-align: center; }
+.service-social { --near: .85; }
+.service-video { --color: #dc4120; --near: 1; }
+.service-web { --color: #0b8c66; --near: 1; }
 
-.service { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: clamp(28px, 4vw, 56px) 0; }
-.service-social { --color: #0866ff; }
-.service-video { --color: #dc4120; }
-.service-web { --color: #0b8c66; }
-.service:nth-of-type(even) .globe { order: 1; }
-
-/* Lit from above, where the logo is */
-.globe {
+.globe { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.ball {
+  position: relative;
   display: grid;
   place-items: center;
-  justify-self: center;
-  width: min(84%, 400px);
-  aspect-ratio: 1;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  background:
-    radial-gradient(75% 70% at 50% 0, rgb(255 255 255 / .16), transparent),
-    radial-gradient(105% 105% at 50% 8%, transparent 35%, rgb(0 0 0 / .3) 62%, rgb(0 0 0 / .72) 92%),
-    var(--color);
+  background: var(--color, radial-gradient(closest-side, #fff 98%, transparent 99%));
 }
-.globe svg { width: 84%; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .45)); }
-.service-social .globe svg { width: 60%; }
-.globe .card { fill: #000; stroke: rgb(255 255 255 / .22); stroke-width: 1.5; }
-.globe .hi, .globe .lo { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; }
-.globe .lo { stroke-opacity: .4; }
+.ball svg { position: relative; width: 50%; height: auto; }
+.service-social .ball svg { width: 100%; }
+.name { display: none; }
 
-.service-text { justify-self: center; width: min(100%, 430px); }
-.service-text p { margin: 16px 0 0; }
-.service-text ul { display: grid; gap: 10px; margin: 24px 0 0; padding-inline-start: 1.2em; line-height: 1.5; }
-.service-text li::marker { color: var(--color); }
+.service-text h3 { margin-top: 24px; font-size: max(30px, 56 * var(--u)); line-height: 1.15; }
+.service-text p { max-width: 34em; margin: max(12px, 18 * var(--u)) auto 0; font-size: max(15px, 18 * var(--u)); }
+.service-text ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px max(24px, 48 * var(--u));
+  margin: max(18px, 32 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(14px, 17 * var(--u));
+  line-height: 1.5;
+}
 
-@media (max-width: 760px) {
-  .offer-list { grid-auto-rows: auto; gap: 72px; }
-  .path { display: none; }
-  .service { grid-template-columns: 1fr; gap: 32px; padding: 0; }
-  .service:nth-of-type(even) .globe { order: 0; }
-  .globe { width: min(80%, 320px); }
+/* With the script: the stage stays in view while the orbit turns */
+.live { height: 280svh; }
+.live .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.live .ring {
+  --r: calc(var(--ring) * var(--u));
+  position: absolute;
+  top: calc(var(--top) * var(--u));
+  left: 50%;
+  display: block;
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  margin-left: calc(-1 * var(--r));
+  border: var(--orbit-width) solid #fff;
+  border-radius: 50%;
+  opacity: var(--orbit-light);
+  -webkit-mask: linear-gradient(rgb(0 0 0 / .85), transparent calc(420 * var(--u)));
+  mask: linear-gradient(rgb(0 0 0 / .85), transparent calc(420 * var(--u)));
+}
+.live .service { position: static; padding: 0; }
+.live .globe {
+  --a: calc(var(--d) * var(--step));
+  --p: calc(var(--ball) * var(--u));
+  --scale: calc(1 - (1 - var(--small)) * min(1, var(--n)));
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--top) * var(--u) - var(--p) / 2);
+  left: calc(50% - var(--p) / 2);
+  width: var(--p);
+  height: var(--p);
+  translate: calc(sin(var(--a)) * var(--ring) * var(--u)) calc((1 - cos(var(--a))) * var(--ring) * var(--u));
+  /* A planet leaves on one side and comes back on the other while it is invisible */
+  opacity: calc((1.45 - var(--n)) * 4);
+  outline: none;
+  pointer-events: none;
+}
+[dir="rtl"] .live .globe { --a: calc(-1 * var(--d) * var(--step)); }
+.live .ball { width: 100%; height: 100%; scale: var(--scale); pointer-events: auto; cursor: pointer; }
+.live .front .ball { cursor: default; }
+.live .globe:focus-visible .ball { outline: 2px solid #fff; outline-offset: 6px; }
+.live .ball .light { rotate: var(--a); }
+.live .name {
+  position: absolute;
+  top: calc(50% + var(--p) * var(--small) / 2 + 12 * var(--u));
+  left: 50%;
+  display: block;
+  width: max-content;
+  translate: -50%;
+  font-size: var(--label);
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: calc((var(--n) - .75) * 4);
+}
+.live .service-text {
+  position: absolute;
+  inset: calc((var(--top) + var(--ball) / 2 + 48) * var(--u)) max(24px, 130 * var(--u)) auto;
+  opacity: calc(1 - var(--n) * 2.6);
+}
+.live .service-text h3 { margin-top: 0; }
+
+@media (max-aspect-ratio: 4/5) {
+  .stage { --ring: 420; --step: 19.5deg; --top: 265; --ball: 176; --small: .36; }
+  .service-text h3 { font-size: calc(34 * var(--u)); }
+  .service-text p { font-size: max(15px, 16 * var(--u)); }
+  .service-text ul { flex-direction: column; font-size: max(14px, 15 * var(--u)); }
+  .live .ring {
+    -webkit-mask-image: linear-gradient(rgb(0 0 0 / .85), transparent calc(110 * var(--u)));
+    mask-image: linear-gradient(rgb(0 0 0 / .85), transparent calc(110 * var(--u)));
+  }
+  .live .name { top: calc(50% + var(--p) * var(--small) / 2 + 6 * var(--u)); width: calc(92 * var(--u)); line-height: 1.25; }
+  .live .service-text { inset-inline: max(20px, 24 * var(--u)); }
 }
 
 @keyframes turn { from { rotate: var(--from); } to { rotate: calc(var(--from) + 360deg); } }

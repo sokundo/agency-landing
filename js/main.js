@@ -17,7 +17,7 @@ const TEXT = {
     description: "Publicité sur les réseaux sociaux, montage\u00a0vidéo et création de sites\u00a0web.",
     langs: "Langue",
     offerTitle: "Trois services qui travaillent ensemble.",
-    offerText: "La vidéo attire l’attention, la publicité la montre aux bonnes personnes, et le site leur permet d’acheter ou de vous contacter. Prenez un seul service, ou les trois.",
+    offerText: "La publicité vous fait découvrir, la vidéo retient l’attention, et le site permet d’acheter ou de vous contacter. Prenez un seul service, ou les trois.",
     socialText: "Vos publicités sur Facebook et Instagram, montrées aux personnes qui peuvent devenir vos clients.",
     social1: "Création des visuels et des textes",
     social2: "Ciblage par ville, âge et centres d’intérêt",
@@ -45,7 +45,7 @@ const TEXT = {
     description: "إعلانات على شبكات التواصل الاجتماعي، مونتاج الفيديو وإنشاء مواقع الويب.",
     langs: "اللغة",
     offerTitle: "ثلاث خدمات تعمل معًا.",
-    offerText: "الفيديو يجذب الانتباه، والإعلان يعرضه على الأشخاص المناسبين، والموقع يتيح لهم الشراء أو التواصل معك. اختر خدمة واحدة أو الخدمات الثلاث.",
+    offerText: "الإعلان يعرّف الناس بك، والفيديو يشدّ انتباههم، والموقع يتيح لهم الشراء أو التواصل معك. اختر خدمة واحدة أو الخدمات الثلاث.",
     socialText: "إعلاناتك على فيسبوك وإنستغرام، تظهر للأشخاص الذين يمكن أن يصبحوا زبائنك.",
     social1: "تصميم الصور وكتابة النصوص",
     social2: "استهداف حسب المدينة والعمر والاهتمامات",
@@ -73,7 +73,7 @@ const TEXT = {
     description: "Social media ads, video\u00a0editing and website\u00a0creation.",
     langs: "Language",
     offerTitle: "Three services that work together.",
-    offerText: "Video catches attention, ads show it to the right people, and your website lets them buy or contact you. Take one service, or all three.",
+    offerText: "Ads get you discovered, video holds attention, and your website lets people buy or contact you. Take one service, or all three.",
     socialText: "Your ads on Facebook and Instagram, shown to the people who could become your customers.",
     social1: "Images and text created for you",
     social2: "Targeting by city, age and interests",
@@ -129,6 +129,45 @@ addEventListener("keydown", (event) => {
 });
 // The window became wide enough for the normal links
 matchMedia("(max-aspect-ratio: 4/5), (max-width: 760px)").addEventListener("change", () => openMenu(false));
+
+// Services: scrolling turns the orbit and brings each planet to the top in turn.
+// Each service gets --d, its distance from the top (0 = in front, 1 = next, -1 = previous).
+const flight = document.querySelector(".flight");
+const stage = document.querySelector(".stage");
+const services = [...document.querySelectorAll(".service")];
+const roomy = matchMedia("(min-height: 520px)");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const flightLength = () => flight.offsetHeight - stage.offsetHeight;
+
+function turnOrbit() {
+  if (!roomy.matches) return;
+  const last = services.length - 1;
+  const scrolled = Math.min(1, Math.max(0, -flight.getBoundingClientRect().top / flightLength())) * last;
+  // Each planet rests in front for a while, then the orbit eases to the next one
+  const step = Math.min(last - 1, Math.floor(scrolled));
+  const t = Math.min(1, Math.max(0, (scrolled - step - 0.25) / 0.5));
+  const position = step + (calm.matches ? Math.round(t) : t * t * (3 - 2 * t));
+  services.forEach((service, i) => {
+    const count = services.length;
+    const d = ((i - position + count * 1.5) % count) - count / 2;
+    service.style.setProperty("--d", d.toFixed(4));
+    service.style.setProperty("--n", Math.abs(d).toFixed(4));
+    service.classList.toggle("front", Math.abs(d) < 0.5);
+  });
+}
+function setUpOrbit() {
+  flight.classList.toggle("live", roomy.matches);
+  for (const service of services) service.querySelector(".globe").disabled = !roomy.matches;
+  turnOrbit();
+}
+services.forEach((service, i) => service.querySelector(".globe").addEventListener("click", () => {
+  const top = flight.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: top + flightLength() * i / (services.length - 1) });
+}));
+addEventListener("scroll", turnOrbit, { passive: true });
+addEventListener("resize", turnOrbit);
+roomy.addEventListener("change", setUpOrbit);
+setUpOrbit();
 
 const params = new URLSearchParams(location.search);
 const firstLanguage = [params.get("lang"), saved.get()].find((l) => l && Object.hasOwn(TEXT, l));
