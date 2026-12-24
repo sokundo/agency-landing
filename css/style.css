@@ -11,10 +11,10 @@
   --edge: .7;
   --shade: .65;
 
-  --r-inner: 94;
-  --r-video: 136;
-  --r-social: 204;
-  --r-web: 272;
+  --r-inner: 82;
+  --r-video: 144;
+  --r-social: 210;
+  --r-web: 276;
   --r-far-1: 540;
   --r-far-2: 760;
   --logo: 132;
@@ -210,18 +210,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .orbit-web .planet { background: #0b8c66; }
 .orbit-social .disc { background: radial-gradient(closest-side, #fff 92%, transparent 93%); }
 
-/* The label stays on the outer side of its planet, so it never sits on its own orbit.
-   The delay starts it at the same angle as the planet. */
+/* Always under the planet. The orbits are spaced so that no line runs along the text
+   when a planet passes the top or the bottom. */
 .label {
-  --reach: calc(var(--p) / 2 + 8 * var(--u));
   position: absolute;
-  top: 50%;
+  top: calc(100% + 7 * var(--u));
   left: 50%;
+  translate: -50%;
   font-size: var(--label);
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-  animation: turn-label 40s calc(var(--start) / -360 * 40s) linear infinite;
 }
 
 /* Light from the logo: not turned back upright, so "down" always points at the logo.
@@ -326,12 +325,6 @@ h1 {
     margin-top: calc(40 * var(--u));
     font-size: max(16px, 17 * var(--u));
   }
-  /* No room beside the planets on a phone: labels stay underneath */
-  .label {
-    top: calc(100% + 7 * var(--u));
-    translate: -50%;
-    animation: none;
-  }
   .far {
     -webkit-mask: linear-gradient(transparent calc(var(--mid) - 302 * var(--u)), #000 calc(var(--mid) - 162 * var(--u)), #000 calc(var(--mid) + 78 * var(--u)), transparent calc(var(--mid) + 214 * var(--u)));
     mask: linear-gradient(transparent calc(var(--mid) - 302 * var(--u)), #000 calc(var(--mid) - 162 * var(--u)), #000 calc(var(--mid) + 78 * var(--u)), transparent calc(var(--mid) + 214 * var(--u)));
@@ -340,34 +333,6 @@ h1 {
 
 @keyframes turn { from { rotate: var(--from); } to { rotate: calc(var(--from) + 360deg); } }
 @keyframes turn-back { from { rotate: calc(-1 * var(--from)); } to { rotate: calc(-1 * var(--from) - 360deg); } }
-/* One step every 15 degrees, from 12 o'clock, clockwise. The percentages are of the label's own size. */
-@keyframes turn-label {
-  0% { translate: calc(-50% + 0 * var(--reach)) calc(-100% + -1 * var(--reach)); }
-  4.17% { translate: calc(-27.78% + 0.27 * var(--reach)) calc(-99.4% + -1 * var(--reach)); }
-  8.33% { translate: calc(-17.01% + 0.56 * var(--reach)) calc(-97.55% + -0.96 * var(--reach)); }
-  12.5% { translate: calc(-9.39% + 0.81 * var(--reach)) calc(-94.29% + -0.81 * var(--reach)); }
-  16.67% { translate: calc(-4.13% + 0.96 * var(--reach)) calc(-89.23% + -0.56 * var(--reach)); }
-  20.83% { translate: calc(-1.03% + 1 * var(--reach)) calc(-81.15% + -0.27 * var(--reach)); }
-  25% { translate: calc(0% + 1 * var(--reach)) calc(-50% + 0 * var(--reach)); }
-  29.17% { translate: calc(-1.03% + 1 * var(--reach)) calc(-18.85% + 0.27 * var(--reach)); }
-  33.33% { translate: calc(-4.13% + 0.96 * var(--reach)) calc(-10.77% + 0.56 * var(--reach)); }
-  37.5% { translate: calc(-9.39% + 0.81 * var(--reach)) calc(-5.71% + 0.81 * var(--reach)); }
-  41.67% { translate: calc(-17.01% + 0.56 * var(--reach)) calc(-2.45% + 0.96 * var(--reach)); }
-  45.83% { translate: calc(-27.78% + 0.27 * var(--reach)) calc(-0.6% + 1 * var(--reach)); }
-  50% { translate: calc(-50% + 0 * var(--reach)) calc(0% + 1 * var(--reach)); }
-  54.17% { translate: calc(-72.22% + -0.27 * var(--reach)) calc(-0.6% + 1 * var(--reach)); }
-  58.33% { translate: calc(-82.99% + -0.56 * var(--reach)) calc(-2.45% + 0.96 * var(--reach)); }
-  62.5% { translate: calc(-90.61% + -0.81 * var(--reach)) calc(-5.71% + 0.81 * var(--reach)); }
-  66.67% { translate: calc(-95.87% + -0.96 * var(--reach)) calc(-10.77% + 0.56 * var(--reach)); }
-  70.83% { translate: calc(-98.97% + -1 * var(--reach)) calc(-18.85% + 0.27 * var(--reach)); }
-  75% { translate: calc(-100% + -1 * var(--reach)) calc(-50% + 0 * var(--reach)); }
-  79.17% { translate: calc(-98.97% + -1 * var(--reach)) calc(-81.15% + -0.27 * var(--reach)); }
-  83.33% { translate: calc(-95.87% + -0.96 * var(--reach)) calc(-89.23% + -0.56 * var(--reach)); }
-  87.5% { translate: calc(-90.61% + -0.81 * var(--reach)) calc(-94.29% + -0.81 * var(--reach)); }
-  91.67% { translate: calc(-82.99% + -0.56 * var(--reach)) calc(-97.55% + -0.96 * var(--reach)); }
-  95.83% { translate: calc(-72.22% + -0.27 * var(--reach)) calc(-99.4% + -1 * var(--reach)); }
-  100% { translate: calc(-50% + 0 * var(--reach)) calc(-100% + -1 * var(--reach)); }
-}
 @keyframes zoom-in { from { scale: .5; } }
 @keyframes zoom-far { from { scale: .35; } }
 @keyframes fade-in { from { opacity: 0; } }
@@ -375,7 +340,7 @@ h1 {
 /* Visitors who ask their device for less motion get the finished, still scene */
 @media (prefers-reduced-motion: reduce) {
   .system, .far i, h1, .copy p { animation: none; }
-  .orbit, .upright, .label { animation-play-state: paused; }
+  .orbit, .upright { animation-play-state: paused; }
 }
 
 /* Adjustment panel, only with ?tune in the address */
