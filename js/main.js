@@ -23,10 +23,16 @@ const TEXT = {
     offerText: "Voici ce que verraient vos clients.",
     socialText: "Votre publicité apparaît chez les personnes qui peuvent devenir vos clients. Un bouton leur permet de vous écrire.",
     webText: "Tout ce que vos clients cherchent au même endroit, avec un bouton pour commander, réserver ou vous écrire.",
-    examples: "Choisissez un exemple",
-    restaurant: "Restaurant",
-    shop: "Boutique",
-    estate: "Immobilier",
+    demoName: "Votre boutique",
+    demoAd: "La nouvelle collection est arrivée.",
+    demoOffer: "Découvrez les sacs",
+    demoSubtitle: "Le sac de la saison.",
+    demoTitle: "Des sacs faits pour durer.",
+    demoText: "Livraison à domicile.",
+    demoOrder: "Acheter",
+    demoFact1: "Collection",
+    demoFact2: "Livraison",
+    demoFact3: "Contact",
   },
   ar: {
     title: "takeoff | وكالة تسويق رقمي",
@@ -48,10 +54,16 @@ const TEXT = {
     offerText: "هذا ما سيراه زبائنك.",
     socialText: "يظهر إعلانك لمن يمكن أن يصبحوا زبائنك، مع زر لمراسلتك.",
     webText: "كل ما يبحث عنه زبائنك في مكان واحد، مع زر للطلب أو الحجز أو مراسلتك.",
-    examples: "اختر مثالًا",
-    restaurant: "مطعم",
-    shop: "متجر",
-    estate: "عقارات",
+    demoName: "متجرك",
+    demoAd: "وصلت المجموعة الجديدة.",
+    demoOffer: "اكتشف الحقائب",
+    demoSubtitle: "حقيبة الموسم.",
+    demoTitle: "حقائب صُنعت لتدوم.",
+    demoText: "توصيل إلى المنزل.",
+    demoOrder: "اشترِ الآن",
+    demoFact1: "المجموعة",
+    demoFact2: "التوصيل",
+    demoFact3: "اتصل بنا",
   },
   en: {
     title: "takeoff | Digital marketing agency",
@@ -73,29 +85,16 @@ const TEXT = {
     offerText: "Here’s what your customers would see.",
     socialText: "Your ad appears for the people who could become your customers. One button lets them write to you.",
     webText: "Everything your customers look for in one place, with a button to order, book or write to you.",
-    examples: "Choose an example",
-    restaurant: "Restaurant",
-    shop: "Shop",
-    estate: "Real estate",
-  },
-};
-
-// The example businesses shown on the phone in the services section
-const EXAMPLES = {
-  restaurant: {
-    fr: { name: "Votre restaurant", ad: "Ce soir, la pizza sort du four.", offer: "Réservez une table", subtitle: "Cuite au feu de bois.", title: "La pizza du quartier.", text: "Sur place ou à emporter, tous les soirs.", order: "Commander", fact1: "Menu", fact2: "Horaires", fact3: "Adresse" },
-    ar: { name: "مطعمك", ad: "الليلة، البيتزا ساخنة من الفرن.", offer: "احجز طاولتك", subtitle: "مخبوزة على الحطب.", title: "بيتزا الحي.", text: "في المكان أو للأخذ معك، كل مساء.", order: "اطلب الآن", fact1: "القائمة", fact2: "المواعيد", fact3: "العنوان" },
-    en: { name: "Your restaurant", ad: "Tonight, pizza fresh from the oven.", offer: "Book a table", subtitle: "Baked in a wood oven.", title: "Your local pizza place.", text: "Eat in or take away, every evening.", order: "Order", fact1: "Menu", fact2: "Hours", fact3: "Address" },
-  },
-  shop: {
-    fr: { name: "Votre boutique", ad: "La nouvelle collection est arrivée.", offer: "Découvrez les sacs", subtitle: "Le sac de la saison.", title: "Des sacs faits pour durer.", text: "Livraison à domicile.", order: "Acheter", fact1: "Collection", fact2: "Livraison", fact3: "Contact" },
-    ar: { name: "متجرك", ad: "وصلت المجموعة الجديدة.", offer: "اكتشف الحقائب", subtitle: "حقيبة الموسم.", title: "حقائب صُنعت لتدوم.", text: "توصيل إلى المنزل.", order: "اشترِ الآن", fact1: "المجموعة", fact2: "التوصيل", fact3: "اتصل بنا" },
-    en: { name: "Your shop", ad: "The new collection is here.", offer: "Discover the bags", subtitle: "The bag of the season.", title: "Bags made to last.", text: "Home delivery.", order: "Buy", fact1: "Collection", fact2: "Delivery", fact3: "Contact" },
-  },
-  estate: {
-    fr: { name: "Votre agence", ad: "Un appartement lumineux, au cœur de la ville.", offer: "Planifiez une visite", subtitle: "La visite commence ici.", title: "Trouvez votre prochain logement.", text: "Appartements à vendre et à louer.", order: "Réserver une visite", fact1: "À vendre", fact2: "À louer", fact3: "Contact" },
-    ar: { name: "وكالتك", ad: "شقة مضيئة في قلب المدينة.", offer: "حدّد موعد زيارة", subtitle: "الزيارة تبدأ من هنا.", title: "ابحث عن بيتك القادم.", text: "شقق للبيع والإيجار.", order: "احجز زيارة", fact1: "للبيع", fact2: "للإيجار", fact3: "اتصل بنا" },
-    en: { name: "Your agency", ad: "A bright apartment in the heart of the city.", offer: "Schedule a visit", subtitle: "The tour starts here.", title: "Find your next home.", text: "Apartments for sale and to rent.", order: "Book a visit", fact1: "For sale", fact2: "To rent", fact3: "Contact" },
+    demoName: "Your shop",
+    demoAd: "The new collection is here.",
+    demoOffer: "Discover the bags",
+    demoSubtitle: "The bag of the season.",
+    demoTitle: "Bags made to last.",
+    demoText: "Home delivery.",
+    demoOrder: "Buy",
+    demoFact1: "Collection",
+    demoFact2: "Delivery",
+    demoFact3: "Contact",
   },
 };
 
@@ -114,7 +113,6 @@ function setLanguage(lang) {
   for (const el of document.querySelectorAll(".links, .menu")) el.setAttribute("aria-label", text.menu);
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = text[el.dataset.i18n];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
-  fillExample();
 }
 
 for (const button of document.querySelectorAll("[data-lang]")) {
@@ -141,41 +139,40 @@ addEventListener("keydown", (event) => {
 // The window became wide enough for the normal links
 matchMedia("(max-aspect-ratio: 4/5), (max-width: 760px)").addEventListener("change", () => openMenu(false));
 
-// Services: visitors choose a service and an example business; the phone shows both
+// Services: scrolling moves the phone from one service to the next
+const offer = document.querySelector(".offer");
+const steps = document.querySelector(".steps");
+const stage = document.querySelector(".stage");
 const phone = document.querySelector(".phone");
 const picks = [...document.querySelectorAll(".pick")];
-const examples = [...document.querySelectorAll(".example")];
-let demo = 0;
 
-function showService(i) {
-  phone.dataset.screen = i;
-  picks.forEach((pick, k) => pick.setAttribute("aria-pressed", i === k));
+function followScroll() {
+  const length = steps.offsetHeight - stage.offsetHeight;
+  const done = Math.min(Math.max(-steps.getBoundingClientRect().top / length, 0), 1) * picks.length;
+  const step = Math.min(Math.floor(done), picks.length - 1);
+  offer.style.setProperty("--done", (done - step).toFixed(3));
+  if (phone.dataset.screen === String(step)) return;
+  phone.dataset.screen = step;
+  picks.forEach((pick, i) => (i === step ? pick.setAttribute("aria-current", "true") : pick.removeAttribute("aria-current")));
 }
-function fillExample() {
-  const text = EXAMPLES[phone.dataset.business][document.documentElement.lang];
-  for (const el of phone.querySelectorAll("[data-demo]")) el.textContent = text[el.dataset.demo];
+// Makes the phone as large as the screen allows
+function fitPhone() {
+  const style = getComputedStyle(stage);
+  const below = style.display === "flex" ? picks[0].parentElement.offsetHeight + parseFloat(style.rowGap) : 0;
+  const room = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - below;
+  offer.style.setProperty("--size", Math.min(room / 690, 1.15).toFixed(3));
+  followScroll();
 }
-function showExample(name) {
-  phone.dataset.business = name;
-  for (const use of phone.querySelectorAll(".ava-use")) use.setAttribute("href", "#" + name);
-  for (const b of examples) b.setAttribute("aria-pressed", b.dataset.example === name);
-  fillExample();
-}
-function stopDemo() { clearInterval(demo); demo = -1; }
-picks.forEach((pick, i) => pick.addEventListener("click", () => { stopDemo(); showService(i); }));
-for (const b of examples) b.addEventListener("click", () => { stopDemo(); showExample(b.dataset.example); });
-
-// Shows the three services once, moves to the next business, then waits for the visitor
-new IntersectionObserver(([entry], watcher) => {
-  if (!entry.isIntersecting || matchMedia("(prefers-reduced-motion: reduce)").matches || demo) return;
-  watcher.disconnect();
-  let step = 0;
-  demo = setInterval(() => {
-    step++;
-    if (step === 3) { stopDemo(); showExample("shop"); }
-    showService(step % 3);
-  }, 3800);
-}, { threshold: 0.6 }).observe(phone);
+// Clicking a service scrolls to it
+picks.forEach((pick, i) => pick.addEventListener("click", () => {
+  const length = steps.offsetHeight - stage.offsetHeight;
+  scrollTo({ top: scrollY + steps.getBoundingClientRect().top + ((i + 0.4) / picks.length) * length });
+}));
+addEventListener("scroll", () => requestAnimationFrame(followScroll), { passive: true });
+// Runs at the start, and when the window, the language or the font changes the space
+const space = new ResizeObserver(fitPhone);
+space.observe(stage);
+space.observe(picks[0].parentElement);
 
 const params = new URLSearchParams(location.search);
 const firstLanguage = [params.get("lang"), saved.get()].find((l) => l && Object.hasOwn(TEXT, l));

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
   <!-- Placeholder logo, used in the top bar and in the center. Also in img/logo.svg -->
@@ -21,20 +21,9 @@
   <!-- Drawings for the phone in the services section -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <radialGradient id="g-crust" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#f0c078"/><stop offset=".75" stop-color="#d89244"/><stop offset="1" stop-color="#9c5a22"/></radialGradient>
-      <radialGradient id="g-cheese" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fbe093"/><stop offset="1" stop-color="#eaa93c"/></radialGradient>
       <linearGradient id="g-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e29a5c"/><stop offset="1" stop-color="#9c4d22"/></linearGradient>
       <linearGradient id="g-flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ad70"/><stop offset="1" stop-color="#b9642f"/></linearGradient>
-      <linearGradient id="g-wall" x1="0" x2="1"><stop offset="0" stop-color="#f3e6d2"/><stop offset="1" stop-color="#cdb898"/></linearGradient>
     </defs>
-    <symbol id="restaurant" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="97" fill="url(#g-crust)"/><circle cx="100" cy="100" r="82" fill="#bf3f1c"/><circle cx="100" cy="100" r="78" fill="url(#g-cheese)"/>
-      <g fill="#fdeeb8" opacity=".75"><ellipse cx="70" cy="66" rx="17" ry="12"/><ellipse cx="126" cy="118" rx="19" ry="13"/><ellipse cx="78" cy="138" rx="15" ry="11"/><ellipse cx="136" cy="70" rx="12" ry="9"/></g>
-      <path d="M100 22v156M32 61l136 78M32 139l136-78" stroke="#a8651f" stroke-opacity=".45" stroke-width="2"/>
-      <g fill="#cf3520" stroke="#ec7350" stroke-width="3"><circle cx="82" cy="46" r="12"/><circle cx="146" cy="92" r="12"/><circle cx="118" cy="150" r="12"/><circle cx="50" cy="104" r="12"/><circle cx="104" cy="98" r="12"/></g>
-      <g fill="none" stroke="#2b2722" stroke-width="5"><circle cx="118" cy="56" r="6"/><circle cx="76" cy="92" r="6"/><circle cx="84" cy="160" r="6"/><circle cx="142" cy="128" r="6"/></g>
-      <g fill="#3f8a3a"><path d="M96 70c10-10 22-8 26-4-4 9-16 13-26 4Z"/><path d="M62 128c-3-14 6-22 12-23 4 9 0 21-12 23Z"/><path d="M106 128c12-7 22-1 24 4-7 7-19 6-24-4Z"/></g>
-    </symbol>
     <symbol id="shop" viewBox="0 0 200 200">
       <path d="M64 88C58 14 142 14 136 88" fill="none" stroke="#7c3b18" stroke-width="10" stroke-linecap="round"/>
       <path d="M40 76h120a8 8 0 0 1 8 7l11 90a11 11 0 0 1-11 13H32a11 11 0 0 1-11-13l11-90a8 8 0 0 1 8-7Z" fill="url(#g-bag)"/>
@@ -43,11 +32,6 @@
       <path d="M40 76h120a8 8 0 0 1 8 7l4 33c-32 28-112 28-144 0l4-33a8 8 0 0 1 8-7Z" fill="url(#g-flap)"/>
       <path d="M36 112c32 22 96 22 128 0" fill="none" stroke="#fbdcb8" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 5"/>
       <rect x="86" y="122" width="28" height="26" rx="6" fill="#f3cf72"/><rect x="95" y="130" width="10" height="11" rx="3" fill="#8a5a1c"/>
-    </symbol>
-    <symbol id="estate" viewBox="0 0 200 200">
-      <path d="M8 96h44v104H8ZM150 74h42v126h-42Z" fill="#1b2a45"/><path d="M18 110h9M34 110h9M18 130h9M34 150h9M160 90h9M176 110h9M160 130h9M176 150h9" stroke="#ffd27a" stroke-opacity=".7" stroke-width="8"/>
-      <path d="M40 20h120v180H40Z" fill="url(#g-wall)"/><path d="M34 12h132v10H34Z" fill="#b39d7d"/><rect x="54" y="34" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M51 56h30" stroke="#a8977f" stroke-width="3"/><rect x="88" y="34" width="24" height="19" rx="1.5" fill="#ffd27a"/><path d="M85 56h30" stroke="#a8977f" stroke-width="3"/><rect x="122" y="34" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M119 56h30" stroke="#a8977f" stroke-width="3"/><rect x="54" y="65" width="24" height="19" rx="1.5" fill="#ffd27a"/><path d="M51 87h30" stroke="#a8977f" stroke-width="3"/><rect x="88" y="65" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M85 87h30" stroke="#a8977f" stroke-width="3"/><rect x="122" y="65" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M119 87h30" stroke="#a8977f" stroke-width="3"/><rect x="54" y="96" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M51 118h30" stroke="#a8977f" stroke-width="3"/><rect x="88" y="96" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M85 118h30" stroke="#a8977f" stroke-width="3"/><rect x="122" y="96" width="24" height="19" rx="1.5" fill="#ffd27a"/><path d="M119 118h30" stroke="#a8977f" stroke-width="3"/><rect x="54" y="127" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M51 149h30" stroke="#a8977f" stroke-width="3"/><rect x="88" y="127" width="24" height="19" rx="1.5" fill="#ffd27a"/><path d="M85 149h30" stroke="#a8977f" stroke-width="3"/><rect x="122" y="127" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M119 149h30" stroke="#a8977f" stroke-width="3"/><rect x="54" y="158" width="24" height="19" rx="1.5" fill="#ffd27a"/><path d="M51 180h30" stroke="#a8977f" stroke-width="3"/><rect x="88" y="158" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M85 180h30" stroke="#a8977f" stroke-width="3"/><rect x="122" y="158" width="24" height="19" rx="1.5" fill="#3c4f6d"/><path d="M119 180h30" stroke="#a8977f" stroke-width="3"/>
-      <path d="M88 158h24v42H88Z" fill="#6a4a2c"/><path d="M80 154h40v6H80Z" fill="#8d7657"/>
     </symbol>
     <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 12 19 15 12 20Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
     <symbol id="talk" viewBox="0 0 24 24"><path d="M4 20l1.500-4.500a8 8 0 1 1 3 3Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
@@ -130,56 +114,45 @@
     </div>
     </div>
 
-    <!-- One example business at a time. Its product stays on the phone while the screen
-         around it changes: ad, video, website. Texts are in EXAMPLES, in js/main.js. -->
+    <!-- The phone stays in place while the page scrolls through three steps: ad, video, website -->
     <section class="offer" id="services">
-      <div class="trio">
-        <div class="trio-text">
-          <h2><span data-i18n="offerTitle">Votre activité, trois services.</span> <span class="dim" data-i18n="offerText">Voici ce que verraient vos clients.</span></h2>
+      <h2><span data-i18n="offerTitle">Votre activité, trois services.</span> <span class="dim" data-i18n="offerText">Voici ce que verraient vos clients.</span></h2>
+      <div class="steps">
+        <div class="stage">
+          <div class="phone" data-screen="0" aria-hidden="true">
+            <div class="glass">
+              <div class="backdrop"></div>
+              <svg class="item"><use href="#shop"/></svg>
+              <div class="ui ui-ad">
+                <div class="feed-top"><b>facebook</b><svg class="i"><use href="#send"/></svg></div>
+                <div class="post-head"><span class="ava"><svg><use href="#shop"/></svg></span><span><b data-i18n="demoName">Votre boutique</b><small data-i18n="demoSponsored">Sponsorisé</small></span></div>
+                <p class="post-text" data-i18n="demoAd">La nouvelle collection est arrivée.</p>
+                <div class="gap"></div>
+                <div class="post-foot"><span><small data-i18n="demoName">Votre boutique</small><b data-i18n="demoOffer">Découvrez les sacs</b></span><span class="pill" data-i18n="demoWrite">Écrire</span></div>
+                <div class="acts"><svg class="i"><use href="#heart"/></svg><svg class="i"><use href="#talk"/></svg><svg class="i"><use href="#send"/></svg></div>
+              </div>
+              <div class="ui ui-reel">
+                <div class="play"><i></i></div>
+                <div class="side"><svg class="i"><use href="#heart"/></svg><svg class="i"><use href="#talk"/></svg><svg class="i"><use href="#send"/></svg></div>
+                <p class="big-sub" data-i18n="demoSubtitle">Le sac de la saison.</p>
+                <div class="post-head"><span class="ava"><svg><use href="#shop"/></svg></span><span><b data-i18n="demoName">Votre boutique</b></span></div>
+              </div>
+              <div class="ui ui-site">
+                <div class="site-bar"><b data-i18n="demoName">Votre boutique</b><span class="burger"></span></div>
+                <div class="site-copy"><strong data-i18n="demoTitle">Des sacs faits pour durer.</strong><p data-i18n="demoText">Livraison à domicile.</p><span class="pill" data-i18n="demoOrder">Acheter</span><div class="facts"><span data-i18n="demoFact1">Collection</span><span data-i18n="demoFact2">Livraison</span><span data-i18n="demoFact3">Contact</span></div></div>
+              </div>
+            </div>
+          </div>
           <div class="picks">
-            <button type="button" class="pick" aria-pressed="true"><span class="pick-name" data-i18n="social">Social Media Ads</span><span class="pick-more"><span data-i18n="socialText">Votre publicité apparaît chez les personnes qui peuvent devenir vos clients. Un bouton leur permet de vous écrire.</span></span></button>
-            <button type="button" class="pick" aria-pressed="false"><span class="pick-name" data-i18n="video">Montage vidéo</span><span class="pick-more"><span data-i18n="videoText">Quelques images prises au téléphone deviennent une vidéo courte, sous-titrée, faite pour être regardée jusqu’au bout.</span></span></button>
-            <button type="button" class="pick" aria-pressed="false"><span class="pick-name" data-i18n="web">Sites web</span><span class="pick-more"><span data-i18n="webText">Tout ce que vos clients cherchent au même endroit, avec un bouton pour commander, réserver ou vous écrire.</span></span></button>
-          </div>
-        </div>
-        <div class="phone" data-screen="0" data-business="restaurant" aria-hidden="true">
-          <div class="glass">
-            <div class="backdrop"></div>
-            <svg class="item item-restaurant"><use href="#restaurant"/></svg>
-            <svg class="item item-shop"><use href="#shop"/></svg>
-            <svg class="item item-estate"><use href="#estate"/></svg>
-            <div class="ui ui-ad">
-              <div class="feed-top"><b>facebook</b><svg class="i"><use href="#send"/></svg></div>
-              <div class="post-head"><span class="ava"><svg><use class="ava-use" href="#restaurant"/></svg></span><span><b data-demo="name">Votre restaurant</b><small data-i18n="demoSponsored">Sponsorisé</small></span></div>
-              <p class="post-text" data-demo="ad">Ce soir, la pizza sort du four.</p>
-              <div class="gap"></div>
-              <div class="post-foot"><span><small data-demo="name">Votre restaurant</small><b data-demo="offer">Réservez une table</b></span><span class="pill" data-i18n="demoWrite">Écrire</span></div>
-              <div class="acts"><svg class="i"><use href="#heart"/></svg><svg class="i"><use href="#talk"/></svg><svg class="i"><use href="#send"/></svg></div>
-            </div>
-            <div class="ui ui-reel">
-              <div class="play"><i></i></div>
-              <div class="side"><svg class="i"><use href="#heart"/></svg><svg class="i"><use href="#talk"/></svg><svg class="i"><use href="#send"/></svg></div>
-              <p class="big-sub" data-demo="subtitle">Cuite au feu de bois.</p>
-              <div class="post-head"><span class="ava"><svg><use class="ava-use" href="#restaurant"/></svg></span><span><b data-demo="name">Votre restaurant</b></span></div>
-            </div>
-            <div class="ui ui-site">
-              <div class="site-bar"><b data-demo="name">Votre restaurant</b><span class="burger"></span></div>
-              <div class="site-copy"><strong data-demo="title">La pizza du quartier.</strong><p data-demo="text">Sur place ou à emporter, tous les soirs.</p><span class="pill" data-demo="order">Commander</span><div class="facts"><span data-demo="fact1">Menu</span><span data-demo="fact2">Horaires</span><span data-demo="fact3">Adresse</span></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="examples" role="group" aria-labelledby="examples-title">
-          <p id="examples-title" data-i18n="examples">Choisissez un exemple</p>
-          <div class="example-list">
-            <button type="button" class="example" data-example="restaurant" aria-pressed="true"><span class="ava ava-restaurant" aria-hidden="true"><svg><use href="#restaurant"/></svg></span><span data-i18n="restaurant">Restaurant</span></button>
-            <button type="button" class="example" data-example="shop" aria-pressed="false"><span class="ava ava-shop" aria-hidden="true"><svg><use href="#shop"/></svg></span><span data-i18n="shop">Boutique</span></button>
-            <button type="button" class="example" data-example="estate" aria-pressed="false"><span class="ava ava-estate" aria-hidden="true"><svg><use href="#estate"/></svg></span><span data-i18n="estate">Immobilier</span></button>
+            <button type="button" class="pick" aria-current="true"><span class="pick-name" data-i18n="social">Social Media Ads</span><span class="pick-more"><span data-i18n="socialText">Votre publicité apparaît chez les personnes qui peuvent devenir vos clients. Un bouton leur permet de vous écrire.</span></span></button>
+            <button type="button" class="pick"><span class="pick-name" data-i18n="video">Montage vidéo</span><span class="pick-more"><span data-i18n="videoText">Quelques images prises au téléphone deviennent une vidéo courte, sous-titrée, faite pour être regardée jusqu’au bout.</span></span></button>
+            <button type="button" class="pick"><span class="pick-name" data-i18n="web">Sites web</span><span class="pick-more"><span data-i18n="webText">Tout ce que vos clients cherchent au même endroit, avec un bouton pour commander, réserver ou vous écrire.</span></span></button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="js/main.js?v=13" defer></script>
+  <script src="js/main.js?v=14" defer></script>
 </body>
 </html>
