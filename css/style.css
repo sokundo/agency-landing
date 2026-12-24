@@ -166,9 +166,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   animation: turn var(--time, 40s) linear infinite;
 }
 .orbit-inner { --r: var(--r-inner); --from: 165deg; --time: 20s; --peak: .6; }
-.orbit-video { --r: var(--r-video); --from: 340deg; --size: 56; --icon: 26; }
+.orbit-video { --r: var(--r-video); --from: 340deg; --size: 60; --icon: 30; }
 .orbit-social { --r: var(--r-social); --from: 100deg; --size: 60; --icon: 60; }
-.orbit-web { --r: var(--r-web); --from: 220deg; --size: 66; --icon: 30; }
+.orbit-web { --r: var(--r-web); --from: 220deg; --size: 60; --icon: 30; }
 
 /* The line is bright just behind its planet, then fades */
 .trail {
@@ -205,8 +205,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .upright { position: absolute; inset: 0; animation: turn-back var(--time, 40s) linear infinite; }
 .disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; }
 .disc svg { width: calc(var(--icon) * var(--k) * var(--u)); height: auto; }
-.orbit-video .planet { background: #f4502f; }
-.orbit-web .planet { background: #0fa67a; }
+.orbit-video .planet { background: #dc4120; }
+.orbit-web .planet { background: #0b8c66; }
 .orbit-social .disc { background: radial-gradient(closest-side, #fff 92%, transparent 93%); }
 
 .label {
