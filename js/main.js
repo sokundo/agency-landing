@@ -5,6 +5,10 @@ const CONTACT_URL = "";
 const TEXT = {
   fr: {
     title: "takeoff | Agence de marketing digital",
+    navServices: "Services",
+    navMethod: "Méthode",
+    navContact: "Contact",
+    menu: "Menu",
     contact: "Nous contacter",
     video: "Montage vidéo",
     social: "Social Media Ads",
@@ -15,6 +19,10 @@ const TEXT = {
   },
   ar: {
     title: "takeoff | وكالة تسويق رقمي",
+    navServices: "خدماتنا",
+    navMethod: "طريقة عملنا",
+    navContact: "تواصل معنا",
+    menu: "القائمة",
     contact: "اتصل بنا",
     video: "مونتاج الفيديو",
     social: "إعلانات السوشيال ميديا",
@@ -25,6 +33,10 @@ const TEXT = {
   },
   en: {
     title: "takeoff | Digital marketing agency",
+    navServices: "Services",
+    navMethod: "Method",
+    navContact: "Contact",
+    menu: "Menu",
     contact: "Contact us",
     video: "Video editing",
     social: "Social Media Ads",
@@ -47,6 +59,7 @@ function setLanguage(lang) {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.title = text.title;
   document.querySelector(".langs").setAttribute("aria-label", text.langs);
+  for (const el of document.querySelectorAll(".links, .menu")) el.setAttribute("aria-label", text.menu);
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = text[el.dataset.i18n];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
 }
@@ -57,6 +70,22 @@ for (const button of document.querySelectorAll("[data-lang]")) {
     saved.set(button.dataset.lang);
   });
 }
+
+// Phone menu
+const links = document.querySelector(".links");
+const menu = document.querySelector(".menu");
+function openMenu(open) {
+  links.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+  document.querySelector("main").inert = open;
+}
+menu.addEventListener("click", () => openMenu(!links.classList.contains("open")));
+links.addEventListener("click", (event) => { if (event.target.closest("a")) openMenu(false); });
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && links.classList.contains("open")) { openMenu(false); menu.focus(); }
+});
+// The window became wide enough for the normal links
+matchMedia("(max-aspect-ratio: 4/5), (max-width: 760px)").addEventListener("change", () => openMenu(false));
 
 const params = new URLSearchParams(location.search);
 const firstLanguage = [params.get("lang"), saved.get()].find((l) => l && Object.hasOwn(TEXT, l));

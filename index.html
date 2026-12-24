@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <!-- Placeholder logo, used in the top bar and in the center. Also in img/logo.svg -->
@@ -20,13 +20,19 @@
 
   <header class="nav">
     <span class="brand" dir="ltr"><svg aria-hidden="true"><use href="#rocket"/></svg>takeoff</span>
+    <nav class="links" id="links" aria-label="Menu">
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#methode" data-i18n="navMethod">Méthode</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
     <div class="nav-end">
+      <div class="langs" role="group" aria-label="Langue" dir="ltr">
+        <button type="button" data-lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+        <button type="button" data-lang="ar" aria-label="العربية" aria-pressed="false">AR</button>
+        <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
       <a class="button button-nav" data-contact href="#" data-i18n="contact">Nous contacter</a>
-      <nav class="langs" aria-label="Langue">
-        <button type="button" data-lang="fr" lang="fr" aria-pressed="true">Français</button>
-        <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
-        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
-      </nav>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="links" aria-expanded="false"></button>
     </div>
   </header>
 
@@ -87,6 +93,6 @@
     </div>
   </main>
 
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>
