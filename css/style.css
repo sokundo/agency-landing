@@ -5,8 +5,8 @@
   --mid: calc(50svh - 90 * var(--u));
 
   /* Look: also adjustable live by adding ?tune to the address */
-  --orbit-light: 1;
-  --orbit-width: 1.25px;
+  --orbit-light: .55;
+  --orbit-width: 1px;
   --glow: 1;
   --edge: 1;
 
