@@ -17,7 +17,6 @@
   --r-far-1: 540;
   --r-far-2: 760;
   --logo: 132;
-  --logo-text: 26;
   --glow-r: 390;
   --moon: 12;
   --k: 1; /* planet scale */
@@ -39,7 +38,6 @@
     --r-far-1: 210;
     --r-far-2: 275;
     --logo: 78;
-    --logo-text: 15;
     --glow-r: 235;
     --moon: 6;
     --k: .62;
@@ -70,7 +68,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   gap: 16px;
   padding: max(16px, 32 * var(--u)) max(24px, 80 * var(--u));
 }
-.brand { font-size: max(16px, 20 * var(--u)); font-weight: 500; white-space: nowrap; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font-size: max(18px, 24 * var(--u));
+  font-weight: 500;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.brand svg { width: 1.15em; height: 1.15em; fill: currentColor; }
 .nav-end { display: flex; align-items: center; gap: 32px; }
 .langs { display: flex; gap: 16px; }
 .langs button {
@@ -137,14 +144,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   height: var(--d);
   margin: calc(var(--d) / -2);
   background: #fff;
-  color: #000;
-  font-size: calc(var(--logo-text) * var(--u));
-  font-weight: 500;
-  line-height: 1.15;
-  text-align: center;
-  white-space: pre-line;
   box-shadow: 0 0 calc(var(--d) * .22) rgb(255 255 255 / .12);
 }
+.logo svg { width: 50%; height: 50%; }
 
 /* Orbits. Each one turns as a whole, with its planet at 12 o'clock,
    and starts from its own angle (--from). */

@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Votre agence</title>
+  <title>takeoff | Agence de marketing digital</title>
   <meta name="description" content="Publicité sur les réseaux sociaux, montage vidéo et création de sites web en Algérie.">
-  <!-- Placeholder brand: remove this line once the real name and logo are in place. -->
+  <!-- Remove this line at launch, so search engines can list the site. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
+  <!-- Placeholder logo, used in the top bar and in the center. Also in img/logo.svg -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rocket" viewBox="0 10 54 54"><g transform="rotate(45 32 32)"><path fill-rule="evenodd" d="M32 4c8 7 12 17 12 28v10H20V32C20 21 24 11 32 4Zm0 17a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/><path d="M16.5 31v13.5L8 50v-6.5c0-2 .8-3.8 2.200-5.200ZM47.5 31v13.5L56 50v-6.5c0-2-.8-3.8-2.200-5.200Z"/><path d="M25 46h14c0 6-2.6 10.5-7 15-4.400-4.5-7-9-7-15Z"/></g></symbol></svg>
+
   <header class="nav">
-    <span class="brand" data-i18n="brand">Votre agence</span>
+    <span class="brand" dir="ltr"><svg aria-hidden="true"><use href="#rocket"/></svg>takeoff</span>
     <div class="nav-end">
       <a class="button button-nav" data-contact href="#" data-i18n="contact">Nous contacter</a>
       <nav class="langs" aria-label="Langue">
@@ -74,8 +77,7 @@
         </li>
       </ul>
 
-      <!-- Replace this block with the real logo. -->
-      <div class="logo" data-i18n="logo">Votre logo</div>
+      <div class="logo" aria-hidden="true"><svg><use href="#rocket"/></svg></div>
     </div>
 
     <div class="copy">
@@ -85,6 +87,6 @@
     </div>
   </main>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

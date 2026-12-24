@@ -4,8 +4,7 @@ const CONTACT_URL = "";
 
 const TEXT = {
   fr: {
-    brand: "Votre agence",
-    logo: "Votre\nlogo",
+    title: "takeoff | Agence de marketing digital",
     contact: "Nous contacter",
     video: "Montage vidéo",
     social: "Social Media Ads",
@@ -15,8 +14,7 @@ const TEXT = {
     langs: "Langue",
   },
   ar: {
-    brand: "وكالتك",
-    logo: "شعارك\nهنا",
+    title: "takeoff | وكالة تسويق رقمي",
     contact: "اتصل بنا",
     video: "مونتاج الفيديو",
     social: "إعلانات السوشيال ميديا",
@@ -26,8 +24,7 @@ const TEXT = {
     langs: "اللغة",
   },
   en: {
-    brand: "Your agency",
-    logo: "Your\nlogo",
+    title: "takeoff | Digital marketing agency",
     contact: "Contact us",
     video: "Video editing",
     social: "Social Media Ads",
@@ -48,7 +45,7 @@ function setLanguage(lang) {
   const text = TEXT[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = text.brand;
+  document.title = text.title;
   document.querySelector(".langs").setAttribute("aria-label", text.langs);
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = text[el.dataset.i18n];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
