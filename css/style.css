@@ -7,9 +7,9 @@
   /* Look: also adjustable live by adding ?tune to the address */
   --orbit-light: .55;
   --orbit-width: 1px;
-  --glow: 1;
-  --edge: 1;
-  --shade: 1;
+  --glow: .6;
+  --edge: .7;
+  --shade: .65;
 
   --r-inner: 122;
   --r-video: 180;

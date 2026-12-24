@@ -74,9 +74,9 @@ function addTuningPanel() {
   const controls = [
     { name: "Orbit brightness", min: 0, max: 1, step: 0.05, value: 0.55, apply: (v) => root.setProperty("--orbit-light", v) },
     { name: "Orbit thickness", min: 0.5, max: 2.5, step: 0.25, value: 1, apply: (v) => root.setProperty("--orbit-width", v + "px") },
-    { name: "Logo glow", min: 0, max: 3, step: 0.1, value: 1, apply: (v) => root.setProperty("--glow", v) },
-    { name: "Edge light", min: 0, max: 2, step: 0.1, value: 1, apply: (v) => root.setProperty("--edge", v) },
-    { name: "Planet shading", min: 0, max: 1.6, step: 0.1, value: 1, apply: (v) => root.setProperty("--shade", v) },
+    { name: "Logo glow", min: 0, max: 3, step: 0.1, value: 0.6, apply: (v) => root.setProperty("--glow", v) },
+    { name: "Edge light", min: 0, max: 2, step: 0.1, value: 0.7, apply: (v) => root.setProperty("--edge", v) },
+    { name: "Planet shading", min: 0, max: 1.6, step: 0.05, value: 0.65, apply: (v) => root.setProperty("--shade", v) },
     { name: "Speed", min: 0, max: 4, step: 0.1, value: 1, apply: setSpeed },
   ];
 
