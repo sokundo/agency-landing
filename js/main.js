@@ -16,23 +16,17 @@ const TEXT = {
     headline: "Mettez votre entreprise en\u00a0orbite.",
     description: "Publicité sur les réseaux sociaux, montage\u00a0vidéo et création de sites\u00a0web.",
     langs: "Langue",
-    offerTitle: "Un café, trois services.",
-    offerText: "Voici ce que verraient ses clients.",
-    socialText: "Une publicité apparaît chez les gens du quartier qui aiment le café. Un bouton leur permet de vous écrire.",
     videoText: "Quelques images prises au téléphone deviennent une vidéo courte, sous-titrée, faite pour être regardée jusqu’au bout.",
-    webText: "Le menu, les horaires et l’adresse au même endroit. Commander prend quelques secondes.",
-    demoName: "Votre café",
     demoSponsored: "Sponsorisé",
-    demoAd: "Votre pause café, à deux pas de chez vous.",
-    demoOffer: "Réservez une table",
     demoWrite: "Écrire",
-    demoSubtitle: "Moulu ce matin.",
-    demoTitle: "Le café du quartier.",
-    demoText: "Sur place ou à emporter, tous les jours.",
-    demoOrder: "Commander",
-    demoMenu: "Menu",
-    demoHours: "Horaires",
-    demoAddress: "Adresse",
+    offerTitle: "Votre activité, trois services.",
+    offerText: "Voici ce que verraient vos clients.",
+    socialText: "Votre publicité apparaît chez les personnes qui peuvent devenir vos clients. Un bouton leur permet de vous écrire.",
+    webText: "Tout ce que vos clients cherchent au même endroit, avec un bouton pour commander, réserver ou vous écrire.",
+    examples: "Choisissez un exemple",
+    restaurant: "Restaurant",
+    shop: "Boutique",
+    estate: "Immobilier",
   },
   ar: {
     title: "takeoff | وكالة تسويق رقمي",
@@ -47,23 +41,17 @@ const TEXT = {
     headline: "انطلق بمشروعك إلى المدار.",
     description: "إعلانات على شبكات التواصل الاجتماعي، مونتاج الفيديو وإنشاء مواقع الويب.",
     langs: "اللغة",
-    offerTitle: "مقهى واحد، ثلاث خدمات.",
-    offerText: "هذا ما سيراه زبائنه.",
-    socialText: "إعلان يظهر لسكان الحي الذين يحبون القهوة، مع زر لمراسلتك.",
     videoText: "لقطات مصوّرة بالهاتف تصبح فيديو قصيرًا مع نص مكتوب، يُشاهَد حتى النهاية.",
-    webText: "القائمة والمواعيد والعنوان في مكان واحد. والطلب في ثوانٍ.",
-    demoName: "مقهاك",
     demoSponsored: "إعلان مموّل",
-    demoAd: "استراحة قهوتك، على بُعد خطوتين منك.",
-    demoOffer: "احجز طاولتك",
     demoWrite: "راسلنا",
-    demoSubtitle: "طُحن هذا الصباح.",
-    demoTitle: "مقهى الحي.",
-    demoText: "في المكان أو للأخذ معك، كل يوم.",
-    demoOrder: "اطلب الآن",
-    demoMenu: "القائمة",
-    demoHours: "المواعيد",
-    demoAddress: "العنوان",
+    offerTitle: "نشاطك، ثلاث خدمات.",
+    offerText: "هذا ما سيراه زبائنك.",
+    socialText: "يظهر إعلانك لمن يمكن أن يصبحوا زبائنك، مع زر لمراسلتك.",
+    webText: "كل ما يبحث عنه زبائنك في مكان واحد، مع زر للطلب أو الحجز أو مراسلتك.",
+    examples: "اختر مثالًا",
+    restaurant: "مطعم",
+    shop: "متجر",
+    estate: "عقارات",
   },
   en: {
     title: "takeoff | Digital marketing agency",
@@ -78,23 +66,36 @@ const TEXT = {
     headline: "Put your business in\u00a0orbit.",
     description: "Social media ads, video\u00a0editing and website\u00a0creation.",
     langs: "Language",
-    offerTitle: "One café, three services.",
-    offerText: "Here’s what its customers would see.",
-    socialText: "An ad appears for people nearby who like coffee. One button lets them write to you.",
     videoText: "A few phone clips become a short video with subtitles, made to be watched to the end.",
-    webText: "The menu, hours and address in one place. Ordering takes a few seconds.",
-    demoName: "Your café",
     demoSponsored: "Sponsored",
-    demoAd: "Your coffee break, just around the corner.",
-    demoOffer: "Book a table",
     demoWrite: "Message",
-    demoSubtitle: "Ground this morning.",
-    demoTitle: "Your local café.",
-    demoText: "Eat in or take away, every day.",
-    demoOrder: "Order",
-    demoMenu: "Menu",
-    demoHours: "Hours",
-    demoAddress: "Address",
+    offerTitle: "Your business, three services.",
+    offerText: "Here’s what your customers would see.",
+    socialText: "Your ad appears for the people who could become your customers. One button lets them write to you.",
+    webText: "Everything your customers look for in one place, with a button to order, book or write to you.",
+    examples: "Choose an example",
+    restaurant: "Restaurant",
+    shop: "Shop",
+    estate: "Real estate",
+  },
+};
+
+// The example businesses shown on the phone in the services section
+const EXAMPLES = {
+  restaurant: {
+    fr: { name: "Votre restaurant", ad: "Ce soir, la pizza sort du four.", offer: "Réservez une table", subtitle: "Cuite au feu de bois.", title: "La pizza du quartier.", text: "Sur place ou à emporter, tous les soirs.", order: "Commander", fact1: "Menu", fact2: "Horaires", fact3: "Adresse" },
+    ar: { name: "مطعمك", ad: "الليلة، البيتزا ساخنة من الفرن.", offer: "احجز طاولتك", subtitle: "مخبوزة على الحطب.", title: "بيتزا الحي.", text: "في المكان أو للأخذ معك، كل مساء.", order: "اطلب الآن", fact1: "القائمة", fact2: "المواعيد", fact3: "العنوان" },
+    en: { name: "Your restaurant", ad: "Tonight, pizza fresh from the oven.", offer: "Book a table", subtitle: "Baked in a wood oven.", title: "Your local pizza place.", text: "Eat in or take away, every evening.", order: "Order", fact1: "Menu", fact2: "Hours", fact3: "Address" },
+  },
+  shop: {
+    fr: { name: "Votre boutique", ad: "La nouvelle collection est arrivée.", offer: "Découvrez les sacs", subtitle: "Le sac de la saison.", title: "Des sacs faits pour durer.", text: "Livraison à domicile.", order: "Acheter", fact1: "Collection", fact2: "Livraison", fact3: "Contact" },
+    ar: { name: "متجرك", ad: "وصلت المجموعة الجديدة.", offer: "اكتشف الحقائب", subtitle: "حقيبة الموسم.", title: "حقائب صُنعت لتدوم.", text: "توصيل إلى المنزل.", order: "اشترِ الآن", fact1: "المجموعة", fact2: "التوصيل", fact3: "اتصل بنا" },
+    en: { name: "Your shop", ad: "The new collection is here.", offer: "Discover the bags", subtitle: "The bag of the season.", title: "Bags made to last.", text: "Home delivery.", order: "Buy", fact1: "Collection", fact2: "Delivery", fact3: "Contact" },
+  },
+  estate: {
+    fr: { name: "Votre agence", ad: "Un appartement lumineux, au cœur de la ville.", offer: "Planifiez une visite", subtitle: "La visite commence ici.", title: "Trouvez votre prochain logement.", text: "Appartements à vendre et à louer.", order: "Réserver une visite", fact1: "À vendre", fact2: "À louer", fact3: "Contact" },
+    ar: { name: "وكالتك", ad: "شقة مضيئة في قلب المدينة.", offer: "حدّد موعد زيارة", subtitle: "الزيارة تبدأ من هنا.", title: "ابحث عن بيتك القادم.", text: "شقق للبيع والإيجار.", order: "احجز زيارة", fact1: "للبيع", fact2: "للإيجار", fact3: "اتصل بنا" },
+    en: { name: "Your agency", ad: "A bright apartment in the heart of the city.", offer: "Schedule a visit", subtitle: "The tour starts here.", title: "Find your next home.", text: "Apartments for sale and to rent.", order: "Book a visit", fact1: "For sale", fact2: "To rent", fact3: "Contact" },
   },
 };
 
@@ -113,6 +114,7 @@ function setLanguage(lang) {
   for (const el of document.querySelectorAll(".links, .menu")) el.setAttribute("aria-label", text.menu);
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = text[el.dataset.i18n];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", b.dataset.lang === lang);
+  fillExample();
 }
 
 for (const button of document.querySelectorAll("[data-lang]")) {
@@ -139,22 +141,40 @@ addEventListener("keydown", (event) => {
 // The window became wide enough for the normal links
 matchMedia("(max-aspect-ratio: 4/5), (max-width: 760px)").addEventListener("change", () => openMenu(false));
 
-// Services: choosing a service changes the screen of the phone
+// Services: visitors choose a service and an example business; the phone shows both
 const phone = document.querySelector(".phone");
 const picks = [...document.querySelectorAll(".pick")];
+const examples = [...document.querySelectorAll(".example")];
 let demo = 0;
-function show(i) {
+
+function showService(i) {
   phone.dataset.screen = i;
-  picks.forEach((p, j) => p.setAttribute("aria-pressed", i === j));
+  picks.forEach((pick, k) => pick.setAttribute("aria-pressed", i === k));
+}
+function fillExample() {
+  const text = EXAMPLES[phone.dataset.business][document.documentElement.lang];
+  for (const el of phone.querySelectorAll("[data-demo]")) el.textContent = text[el.dataset.demo];
+}
+function showExample(name) {
+  phone.dataset.business = name;
+  for (const use of phone.querySelectorAll(".ava-use")) use.setAttribute("href", "#" + name);
+  for (const b of examples) b.setAttribute("aria-pressed", b.dataset.example === name);
+  fillExample();
 }
 function stopDemo() { clearInterval(demo); demo = -1; }
-picks.forEach((p, i) => p.addEventListener("click", () => { stopDemo(); show(i); }));
-// Shows the three screens once, then waits for the visitor
-new IntersectionObserver(([e], watcher) => {
-  if (!e.isIntersecting || matchMedia("(prefers-reduced-motion: reduce)").matches || demo) return;
+picks.forEach((pick, i) => pick.addEventListener("click", () => { stopDemo(); showService(i); }));
+for (const b of examples) b.addEventListener("click", () => { stopDemo(); showExample(b.dataset.example); });
+
+// Shows the three services once, moves to the next business, then waits for the visitor
+new IntersectionObserver(([entry], watcher) => {
+  if (!entry.isIntersecting || matchMedia("(prefers-reduced-motion: reduce)").matches || demo) return;
   watcher.disconnect();
   let step = 0;
-  demo = setInterval(() => { show(++step % 3); if (step === 3) stopDemo(); }, 3800);
+  demo = setInterval(() => {
+    step++;
+    if (step === 3) { stopDemo(); showExample("shop"); }
+    showService(step % 3);
+  }, 3800);
 }, { threshold: 0.6 }).observe(phone);
 
 const params = new URLSearchParams(location.search);
