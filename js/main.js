@@ -162,17 +162,135 @@ function fitPhone() {
   const room = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - below;
   offer.style.setProperty("--size", Math.min(room / 690, 1.15).toFixed(3));
   followScroll();
+  drawRoute();
 }
 // Clicking a service scrolls to it
 picks.forEach((pick, i) => pick.addEventListener("click", () => {
   const length = steps.offsetHeight - stage.offsetHeight;
   scrollTo({ top: scrollY + steps.getBoundingClientRect().top + ((i + 0.4) / picks.length) * length });
 }));
-addEventListener("scroll", () => requestAnimationFrame(followScroll), { passive: true });
+
+// The rocket: it circles the logo while the page is at the top. Scrolling brings it down
+// its route, tail first, until it stands on the phone. Scrolling up launches it again.
+const main = document.querySelector("main");
+const ship = document.querySelector(".ship");
+const routePath = document.querySelector(".route path");
+const smallOrbit = document.querySelector(".orbit-inner");
+const stillScene = matchMedia("(prefers-reduced-motion: reduce)");
+const EXIT = 270; // the route leaves the orbit at 9 o'clock, where the rocket points straight up
+const TURN = 20000; // milliseconds for one turn around the logo
+const ORBIT_PART = 0.14; // share of the way down spent returning to the exit
+let route = null;
+let angle = 165;
+let lastFrame = 0; // 0 while the rocket is away from its orbit
+let calm = 0;
+
+// The space a text takes on the page, without the empty room beside it
+function textBox(element) {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  return element.matches(".button") ? element.getBoundingClientRect() : range.getBoundingClientRect();
+}
+
+// From the orbit, around the headline, to the middle of the phone
+function drawRoute() {
+  const page = main.getBoundingClientRect();
+  const system = document.querySelector(".system").getBoundingClientRect();
+  const deck = phone.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+  offer.style.setProperty("--deck", deck + "px");
+
+  const landedSize = ship.clientWidth;
+  const radius = smallOrbit.offsetWidth / 2;
+  const orbitSize = radius * 0.42;
+  const x = system.left - page.left;
+  const y = system.top - page.top;
+  const top = steps.getBoundingClientRect().top - page.top;
+
+  // The texts the route goes around: the hero's, and on phones the title of the services
+  const title = document.querySelector(".offer h2");
+  const texts = [...document.querySelectorAll(".copy > *")].filter((el) => el.offsetHeight);
+  if (getComputedStyle(title).position === "static") texts.push(title);
+  const boxes = texts.map(textBox);
+  const reach = Math.max(...boxes.map((b) => Math.max(b.right - page.left - x, x - (b.left - page.left))));
+  // The rocket is 3/4 as wide as it is tall. Beside the texts it is as large as the free space allows.
+  const sideSize = Math.max(orbitSize, Math.min(landedSize * 0.7, (x - reach - 24) / 0.75));
+  const side = x - Math.min(reach + sideSize * 1.5, x - sideSize * 0.375 - 3);
+  const from = Math.min(...boxes.map((b) => b.top)) - page.top;
+  const to = Math.max(...boxes.map((b) => b.bottom)) - page.top;
+
+  const bend = (from - y) * 0.55;
+  const bend2 = (top - to) * 0.55;
+  const start = x - radius;
+  routePath.setAttribute("d", `M${start} ${y}C${start} ${y + bend} ${side} ${from - bend} ${side} ${from}V${to}C${side} ${to + bend2} ${x} ${top - bend2} ${x} ${top}`);
+
+  const length = routePath.getTotalLength();
+  const points = Array.from({ length: 301 }, (_, i) => routePath.getPointAtLength((i / 300) * length));
+  route = { x, y, radius, top, to, points, from, start: page.top + scrollY, end: top + deck - (18 / 64) * landedSize, small: orbitSize / landedSize, middle: sideSize / landedSize };
+  moveShip();
+}
+
+const ease = (t) => (t = Math.min(Math.max(t, 0), 1)) * t * (3 - 2 * t);
+
+function moveShip() {
+  if (!route) return;
+  const { x, y, radius, points, from, to, top, end, small, middle } = route;
+  const distance = route.start + top;
+  // Browsers round scroll positions, so the last pixel counts as landed
+  const progress = scrollY >= distance - 1 ? 1 : Math.max(scrollY / distance, 0);
+  document.body.classList.toggle("has-landed", progress === 1);
+
+  let left, down, turn, scale = small;
+  if (progress <= ORBIT_PART) {
+    // Back along the orbit to the exit
+    const part = progress / ORBIT_PART;
+    const now = EXIT + ((angle - EXIT + 720) % 360) * (1 - part);
+    const a = (now * Math.PI) / 180;
+    left = x + radius * Math.sin(a);
+    down = y - radius * Math.cos(a);
+    turn = now + 90;
+    smallOrbit.style.rotate = now + "deg";
+  } else {
+    smallOrbit.style.rotate = EXIT + "deg";
+    down = y + ((progress - ORBIT_PART) / (1 - ORBIT_PART)) * (end - y);
+    left = x;
+    turn = 0;
+    if (down < top) {
+      const i = Math.max(points.findIndex((p) => p.y > down), 1);
+      const a = points[i - 1], b = points[i];
+      left = a.x + ((down - a.y) / (b.y - a.y)) * (b.x - a.x);
+      turn = (Math.atan2(a.x - b.x, b.y - a.y) * 180) / Math.PI;
+    }
+    // Grows on its way to the phone
+    scale = down < to ? small + (middle - small) * ease((down - y) / (from - y)) : middle + (1 - middle) * ease((down - to) / (end - to));
+  }
+  ship.style.transform = `translate(${left}px, ${down}px) rotate(${turn}deg) scale(${scale})`;
+}
+
+function circle(time) {
+  if (scrollY > 0) { lastFrame = 0; return; }
+  angle = (angle + (Math.min(time - lastFrame, 100) / TURN) * 360) % 360;
+  lastFrame = time;
+  moveShip();
+  requestAnimationFrame(circle);
+}
+function startCircling() {
+  if (lastFrame || scrollY > 0 || stillScene.matches) return;
+  lastFrame = performance.now();
+  requestAnimationFrame(circle);
+}
+startCircling();
+
+addEventListener("scroll", () => {
+  requestAnimationFrame(() => { followScroll(); moveShip(); });
+  startCircling();
+  ship.classList.add("flying");
+  clearTimeout(calm);
+  calm = setTimeout(() => ship.classList.remove("flying"), 180);
+}, { passive: true });
+
 // Runs at the start, and when the window, the language or the font changes the space
 const space = new ResizeObserver(fitPhone);
-space.observe(stage);
-space.observe(picks[0].parentElement);
+for (const el of [stage, picks[0].parentElement, main, ...document.querySelectorAll(".copy > *, .offer h2 span")]) space.observe(el);
 
 const params = new URLSearchParams(location.search);
 const firstLanguage = [params.get("lang"), saved.get()].find((l) => l && Object.hasOwn(TEXT, l));
