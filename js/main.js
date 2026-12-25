@@ -146,15 +146,32 @@ const stage = document.querySelector(".stage");
 const phone = document.querySelector(".phone");
 const picks = [...document.querySelectorAll(".pick")];
 
-function followScroll() {
-  const length = steps.offsetHeight - stage.offsetHeight;
-  const done = Math.min(Math.max(-steps.getBoundingClientRect().top / length, 0), 1) * picks.length;
-  const step = Math.min(Math.floor(done), picks.length - 1);
-  offer.style.setProperty("--done", (done - step).toFixed(3));
+// Touch screens have no scroll distance between the services: the phone stays in place and
+// each swipe changes the service. Elsewhere, scrolling moves through them.
+const touch = matchMedia("(hover: none) and (pointer: coarse)");
+
+function showService(step, done) {
+  offer.style.setProperty("--done", done.toFixed(3));
   if (phone.dataset.screen === String(step)) return;
   phone.dataset.screen = step;
   picks.forEach((pick, i) => (i === step ? pick.setAttribute("aria-current", "true") : pick.removeAttribute("aria-current")));
 }
+
+function followScroll() {
+  const passed = -steps.getBoundingClientRect().top;
+  if (touch.matches) {
+    // Well above the phone, start again from the first service
+    const away = passed < -innerHeight / 2;
+    if (away) document.documentElement.classList.remove("leaving");
+    const step = away ? 0 : Number(phone.dataset.screen);
+    showService(step, (step + 1) / picks.length);
+    return;
+  }
+  const position = Math.min(Math.max(passed / (steps.offsetHeight - stage.offsetHeight), 0), 1) * picks.length;
+  const step = Math.min(Math.floor(position), picks.length - 1);
+  showService(step, position - step);
+}
+
 // Makes the phone as large as the screen allows
 function fitPhone() {
   const style = getComputedStyle(stage);
@@ -164,8 +181,52 @@ function fitPhone() {
   followScroll();
   drawRoute();
 }
-// Clicking a service scrolls to it
+// One swipe moves exactly one service, however short or strong it is. Before the first and
+// after the last, the page scrolls as usual.
+let swipe = null;
+const toPhone = () => scrollTo({ top: scrollY + steps.getBoundingClientRect().top });
+
+steps.addEventListener("touchstart", (event) => {
+  const offset = Math.abs(steps.getBoundingClientRect().top);
+  const inPlace = offset < 80;
+  if (offset < 3) document.documentElement.classList.remove("leaving");
+  const zoomed = window.visualViewport && visualViewport.scale > 1.01;
+  const [finger] = event.touches;
+  swipe = touch.matches && inPlace && !zoomed && event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, state: "waiting" } : null;
+}, { passive: true });
+
+steps.addEventListener("touchmove", (event) => {
+  if (!swipe || swipe.state === "page") return;
+  const up = swipe.y - event.touches[0].clientY;
+  const across = Math.abs(swipe.x - event.touches[0].clientX);
+  if (swipe.state === "waiting") {
+    if (!up && !across) return;
+    const from = Number(phone.dataset.screen);
+    if (event.touches.length > 1 || across > Math.abs(up) || !picks[from + Math.sign(up)] || !event.cancelable) {
+      swipe.state = "page";
+      // Leaving the phone upwards: let go of it, so that a short swipe is not pulled back
+      if (up < 0 && !from) document.documentElement.classList.add("leaving");
+      return;
+    }
+    swipe.state = "ours";
+    swipe.way = Math.sign(up);
+    swipe.next = from + swipe.way;
+  }
+  if (event.cancelable) event.preventDefault();
+  if (swipe.state === "ours" && swipe.way * up > 20) {
+    swipe.state = "done";
+    showService(swipe.next, (swipe.next + 1) / picks.length);
+    if (Math.abs(steps.getBoundingClientRect().top) > 2) toPhone();
+  }
+}, { passive: false });
+
+// Clicking a service shows it
 picks.forEach((pick, i) => pick.addEventListener("click", () => {
+  if (touch.matches) {
+    showService(i, (i + 1) / picks.length);
+    toPhone();
+    return;
+  }
   const length = steps.offsetHeight - stage.offsetHeight;
   scrollTo({ top: scrollY + steps.getBoundingClientRect().top + ((i + 0.4) / picks.length) * length });
 }));

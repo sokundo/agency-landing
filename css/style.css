@@ -476,6 +476,15 @@ p.big-sub { align-self: center; white-space: nowrap; margin-bottom: 104px; paddi
 .post-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; font-size: 12px; line-height: 1.45; }
 .pill { flex: none; padding: 7px 14px; border-radius: 99px; background: #fff; color: #000; font-size: 12px; font-weight: 500; }
 
+/* Touch screens: the phone stays in place and swipes change the service, so there is no
+   distance to scroll. The page settles on the phone when it comes near it. */
+@media (hover: none) and (pointer: coarse) {
+  html { scroll-snap-type: y proximity; }
+  html.leaving { scroll-snap-type: none; }
+  .steps { height: calc(100lvh + 2px); scroll-snap-align: start; scroll-snap-stop: always; }
+  .play i { transition: width .6s; }
+}
+
 /* Upright screens: the title comes first, then the phone with the current service below it */
 @media (max-width: 899px) and (min-height: 501px), (max-width: 599px) {
   .offer { display: block; padding-top: 0; }
