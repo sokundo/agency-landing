@@ -5,7 +5,7 @@ html { color-scheme: dark; }
   --u: min(100vw / 1440, 100svh / 900);
   --mid: calc(50svh - 90 * var(--u));
   --rocket: clamp(46px, 8svh, 72px); /* on the phone; smaller in orbit */
-  --route-light: .2;
+  --route-light: .1;
 
   /* Look: also adjustable live by adding ?tune to the address */
   --orbit-light: .55;
@@ -320,7 +320,7 @@ main { position: relative; }
 /* The lit part starts at the rocket and fades out towards the phone. The script moves this
    window down with the rocket, and the drawing inside it up by the same distance. */
 .trace { overflow: hidden; -webkit-mask: linear-gradient(#000, transparent 75svh); mask: linear-gradient(#000, transparent 75svh); }
-.route .trace path { stroke-width: 1.5px; stroke-opacity: .8; }
+.route .trace path { stroke-opacity: .65; }
 .ship, .landed svg { position: absolute; left: 0; top: 0; width: var(--rocket); height: var(--rocket); fill: #fff; }
 .ship { margin: calc(var(--rocket) / -2); }
 .flame { transform-origin: 32px 46px; transition: scale .35s; }
